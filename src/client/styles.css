@@ -61,3 +61,12 @@ html,body,#root{width:100%;min-height:100%;overflow-x:hidden}
   .hand-dock{max-height:128px;overflow-y:auto;padding-block:5px max(5px,env(safe-area-inset-bottom))}
   .my-hand .card{height:52px}
 }
+
+/* Keep seats inside the visible table on narrow phones instead of clipping them at the viewport edge. */
+.player-seat{left:var(--seat-left);top:var(--seat-top)}
+@media(max-width:760px){
+  .player-seat{left:var(--seat-left-mobile);top:var(--seat-top-mobile);max-width:76px;gap:4px}
+}
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .player-seat{max-width:72px}
+}

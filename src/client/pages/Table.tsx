@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { PublicSeat, TableResponse } from '../../shared/api-types.js';
 import { api, ApiError } from '../api/client.js';
@@ -70,8 +71,14 @@ export function TablePage() {
 }
 
 function Seat({seat,index,count,mine,active,onEmpty}:{seat:PublicSeat|null;index:number;count:number;mine:boolean;active:boolean;onEmpty:()=>void}) {
-  const angle = (index / count) * Math.PI * 2 - Math.PI / 2; const x = 50 + 48 * Math.cos(angle); const y = 50 + 54 * Math.sin(angle);
-  return <div className={`player-seat ${mine?'mine':''} ${active?'active':''}`} style={{left:`${x}%`,top:`${y}%`}}>{seat ? <><div className="avatar">{seat.playerId.slice(0,2).toUpperCase()}</div><div className="player-info"><strong>{mine ? 'You' : seat.playerId.slice(0,10)}</strong><span>{seat.folded ? 'Folded' : seat.allIn ? 'All in' : seat.stack}</span></div>{seat.bet > 0 && <i className="bet-chip">{seat.bet}</i>}</> : <button className="empty-seat" onClick={onEmpty}><b>＋</b><span>Seat {index+1}</span></button>}</div>;
+  const angle = (index / count) * Math.PI * 2 - Math.PI / 2;
+  const style = {
+    '--seat-left': `${50 + 48 * Math.cos(angle)}%`,
+    '--seat-top': `${50 + 54 * Math.sin(angle)}%`,
+    '--seat-left-mobile': `${50 + 40 * Math.cos(angle)}%`,
+    '--seat-top-mobile': `${50 + 42 * Math.sin(angle)}%`,
+  } as CSSProperties;
+  return <div className={`player-seat ${mine?'mine':''} ${active?'active':''}`} style={style}>{seat ? <><div className="avatar">{seat.playerId.slice(0,2).toUpperCase()}</div><div className="player-info"><strong>{mine ? 'You' : seat.playerId.slice(0,10)}</strong><span>{seat.folded ? 'Folded' : seat.allIn ? 'All in' : seat.stack}</span></div>{seat.bet > 0 && <i className="bet-chip">{seat.bet}</i>}</> : <button className="empty-seat" onClick={onEmpty}><b>＋</b><span>Seat {index+1}</span></button>}</div>;
 }
 
 function friendly(code:string) { const messages:Record<string,string>={table_not_found:'This table no longer exists.',table_full:'The table is full.',seat_taken:'That seat was just taken.',invalid_buy_in:'Choose a buy-in within the table limits.',incorrect_table_password:'That table password is incorrect.',not_your_turn:'It is not your turn yet.',invalid_action:'That action is not legal now.',invalid_request:'Please check the values and try again.'}; return messages[code] ?? `Something went wrong (${code}).`; }
