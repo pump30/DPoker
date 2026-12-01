@@ -19,8 +19,11 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      # Repository-level NODE_ENV may be production; CI still needs TypeScript/Vitest.
-      - run: npm ci --include=dev
+      - name: Install dependencies
+        run: |
+          npm ci --include=dev --no-audit --no-fund
+          test -x node_modules/.bin/tsc
+          test -x node_modules/.bin/vitest
       - run: npm run lint
       - run: npm test
       - uses: docker/setup-qemu-action@v3
