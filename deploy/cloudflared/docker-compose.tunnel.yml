@@ -1,13 +1,10 @@
 services:
   cloudflared:
     image: ${CLOUDFLARED_IMAGE:-cloudflare/cloudflared:latest}
-    command: tunnel --config /etc/cloudflared/config.yml --no-autoupdate run
+    command: tunnel --no-autoupdate --protocol http2 run --token ${CLOUDFLARED_TOKEN:?Set CLOUDFLARED_TOKEN in .env}
     depends_on:
       dpoker:
         condition: service_healthy
-    volumes:
-      - ./deploy/cloudflared/config.yml:/etc/cloudflared/config.yml:ro
-      - ./deploy/cloudflared/credentials.json:/etc/cloudflared/credentials.json:ro
     restart: unless-stopped
     read_only: true
     user: "65532:65532"

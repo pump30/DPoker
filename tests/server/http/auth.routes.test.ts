@@ -2,56 +2,28 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import request from 'supertest';
 import { createApp, type AppDeps } from '@server/app.js';
 import { makeTestDb } from '../../helpers/test-db.js';
-import { InviteRepo } from '@server/store/invite.repo.js';
 
 const authConfig = { jwtSecret: 'test-secret-aaaaaaaa', jwtExpiresInSec: 60 };
 
-function makeDeps(): { deps: AppDeps; inviteCode: string } {
+function makeDeps(): { deps: AppDeps } {
   const db = makeTestDb();
-  const invites = new InviteRepo(db);
-  const inv = invites.create(null);
-  return { deps: { db, authConfig }, inviteCode: inv.code };
+  return { deps: { db, authConfig } };
 }
 
 describe('POST /api/auth/register', () => {
   let deps: AppDeps;
-  let inviteCode: string;
 
   beforeEach(() => {
     const fresh = makeDeps();
     deps = fresh.deps;
-    inviteCode = fresh.inviteCode;
   });
 
-  it('rejects when invite code is missing', async () => {
+  it('registers without an invite code and returns token', async () => {
     const app = createApp(deps);
     const res = await request(app).post('/api/auth/register').send({
       username: 'alice',
       password: 'hunter22',
       displayName: 'Alice',
-    });
-    expect(res.status).toBe(400);
-  });
-
-  it('rejects with bad invite code', async () => {
-    const app = createApp(deps);
-    const res = await request(app).post('/api/auth/register').send({
-      username: 'alice',
-      password: 'hunter22',
-      displayName: 'Alice',
-      inviteCode: 'BADCODE0',
-    });
-    expect(res.status).toBe(403);
-    expect(res.body.error).toMatch(/invite/i);
-  });
-
-  it('registers user with valid invite and returns token', async () => {
-    const app = createApp(deps);
-    const res = await request(app).post('/api/auth/register').send({
-      username: 'alice',
-      password: 'hunter22',
-      displayName: 'Alice',
-      inviteCode,
     });
     expect(res.status).toBe(201);
     expect(res.body.token).toBeTruthy();
@@ -62,25 +34,11 @@ describe('POST /api/auth/register', () => {
     const app = createApp(deps);
     await request(app)
       .post('/api/auth/register')
-      .send({ username: 'alice', password: 'hunter22', displayName: 'A', inviteCode });
-    // need a fresh invite for second attempt
-    const invites = new InviteRepo(deps.db);
-    const inv2 = invites.create(null);
+      .send({ username: 'alice', password: 'hunter22', displayName: 'A' });
     const res = await request(app)
       .post('/api/auth/register')
-      .send({ username: 'alice', password: 'hunter22', displayName: 'A', inviteCode: inv2.code });
+      .send({ username: 'alice', password: 'hunter22', displayName: 'A' });
     expect(res.status).toBe(409);
-  });
-
-  it('rejects reused invite code', async () => {
-    const app = createApp(deps);
-    await request(app)
-      .post('/api/auth/register')
-      .send({ username: 'alice', password: 'hunter22', displayName: 'A', inviteCode });
-    const res = await request(app)
-      .post('/api/auth/register')
-      .send({ username: 'bob', password: 'hunter22', displayName: 'B', inviteCode });
-    expect(res.status).toBe(403);
   });
 
   describe('zod boundary validation', () => {
@@ -90,7 +48,6 @@ describe('POST /api/auth/register', () => {
         username: 'al',
         password: 'hunter22',
         displayName: 'A',
-        inviteCode,
       });
       expect(res.status).toBe(400);
     });
@@ -101,7 +58,6 @@ describe('POST /api/auth/register', () => {
         username: 'alice jones',
         password: 'hunter22',
         displayName: 'A',
-        inviteCode,
       });
       expect(res.status).toBe(400);
     });
@@ -112,7 +68,6 @@ describe('POST /api/auth/register', () => {
         username: 'alice',
         password: '1234567',
         displayName: 'A',
-        inviteCode,
       });
       expect(res.status).toBe(400);
     });
@@ -123,32 +78,19 @@ describe('POST /api/auth/register', () => {
         username: 'alice',
         password: '12345678',
         displayName: 'A',
-        inviteCode,
       });
       expect(res.status).toBe(201);
     });
 
-    it('rejects inviteCode longer than 16 chars', async () => {
-      const app = createApp(deps);
-      const res = await request(app).post('/api/auth/register').send({
-        username: 'alice',
-        password: 'hunter22',
-        displayName: 'A',
-        inviteCode: 'A'.repeat(17),
-      });
-      expect(res.status).toBe(400);
-    });
   });
 });
 
 describe('POST /api/auth/login', () => {
   let deps: AppDeps;
-  let inviteCode: string;
 
   beforeEach(async () => {
     const fresh = makeDeps();
     deps = fresh.deps;
-    inviteCode = fresh.inviteCode;
     const app = createApp(deps);
     await request(app)
       .post('/api/auth/register')
@@ -156,7 +98,6 @@ describe('POST /api/auth/login', () => {
         username: 'alice',
         password: 'hunter22',
         displayName: 'Alice',
-        inviteCode,
       });
   });
 

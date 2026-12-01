@@ -2,7 +2,6 @@ export type RegisterRequest = {
   username: string;
   password: string;
   displayName: string;
-  inviteCode: string;
 };
 
 export type LoginRequest = {
@@ -34,6 +33,7 @@ export type TableListItem = {
   status: 'lobby' | 'running' | 'paused' | 'closed';
   seats: number;
   maxSeats: number;
+  passwordProtected: boolean;
 };
 
 export type PublicSeat = {
@@ -51,6 +51,7 @@ export type TableResponse = {
   name: string;
   shortCode: string;
   hostId: string;
+  passwordProtected: boolean;
   status: TableListItem['status'];
   config: { smallBlind: number; bigBlind: number; minBuyIn: number; maxBuyIn: number; maxSeats: number };
   hand: null | {

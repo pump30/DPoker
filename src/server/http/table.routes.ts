@@ -8,6 +8,7 @@ import type { WaitPool } from '../game/wait-pool.js';
 import type { TableState } from '../../shared/table-types.js';
 import type { Action } from '../../shared/game-types.js';
 import { splitIntoPots, type Contribution } from '../game/pot.js';
+import bcrypt from 'bcryptjs';
 
 const CreateTableSchema = z.object({
   name: z.string().min(1).max(64),
@@ -17,11 +18,13 @@ const CreateTableSchema = z.object({
   maxBuyIn: z.number().int().positive(),
   maxSeats: z.number().int().min(2).max(9),
   actionTimeoutSec: z.number().int().min(5).max(120).optional(),
+  password: z.string().min(4).max(64).optional(),
 });
 
 const SitSchema = z.object({
   seat: z.number().int().min(0).max(8).optional(),
   buyIn: z.number().int().positive(),
+  password: z.string().max(64).optional(),
 });
 
 const ActionSchema = z.object({
@@ -38,7 +41,8 @@ export function tableRoutes(registry: TableRegistry, waitPool: WaitPool, authCon
   router.post('/', (req, res) => {
     const parsed = CreateTableSchema.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: 'invalid_request' });
-    const state = registry.create(parsed.data, req.userId!);
+    const { password, ...config } = parsed.data;
+    const state = registry.create(config, req.userId!, password ? bcrypt.hashSync(password, 10) : undefined);
     return res.status(201).json(formatTableResponse(state, req.userId!, registry));
   });
 
@@ -50,6 +54,7 @@ export function tableRoutes(registry: TableRegistry, waitPool: WaitPool, authCon
       status: s.status,
       seats: s.seats.filter(Boolean).length,
       maxSeats: s.config.maxSeats,
+      passwordProtected: Boolean(s.accessCodeHash),
     }));
     return res.json(tables);
   });
@@ -67,6 +72,9 @@ export function tableRoutes(registry: TableRegistry, waitPool: WaitPool, authCon
     if (!state) return res.status(404).json({ error: 'table_not_found' });
     const parsed = SitSchema.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ error: 'invalid_request' });
+    if (state.accessCodeHash && !bcrypt.compareSync(parsed.data.password ?? '', state.accessCodeHash)) {
+      return res.status(403).json({ error: 'incorrect_table_password' });
+    }
 
     const { buyIn } = parsed.data;
     let seat = parsed.data.seat;
@@ -215,6 +223,7 @@ function formatTableResponse(state: TableState, playerId: string, registry: Tabl
     name: state.config.name,
     shortCode: state.shortCode,
     hostId: state.hostId,
+    passwordProtected: Boolean(state.accessCodeHash),
     config: {
       smallBlind: state.config.smallBlind,
       bigBlind: state.config.bigBlind,

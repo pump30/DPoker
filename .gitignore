@@ -4,6 +4,9 @@ data/*.db
 data/*.db-*
 .env
 .env.local
+.env.production
+.deploy/
+backups/
 deploy/cloudflared/config.yml
 deploy/cloudflared/credentials.json
 *.log

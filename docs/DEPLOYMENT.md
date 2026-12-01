@@ -93,7 +93,32 @@ docker compose up -d --wait
 
 `docker compose down` 不删除命名卷；不要使用 `down -v`，除非明确要清空数据。
 
-## 5. 升级和回滚
+## 5. GHCR 多架构发布与回滚
+
+推送到 `main` 后，GitHub Actions 会运行 lint 和测试，并发布
+`linux/amd64`、`linux/arm64` 镜像到 GHCR。生产环境只使用不可变 digest：
+
+```bash
+cp .env .env.production
+chmod 600 .env.production
+# 在 .env.production 中设置：
+# DPOKER_IMAGE=ghcr.io/pump30/dpoker@sha256:<digest>
+
+docker compose --env-file .env.production -f docker-compose.prod.yml config --quiet
+docker compose --env-file .env.production -f docker-compose.prod.yml up -d --wait
+```
+
+后续发布使用脚本。它会先拉取并用临时数据卷冒烟测试候选镜像，再通过 SQLite
+backup API 备份正式数据库；新容器健康检查失败时自动恢复旧 digest：
+
+```bash
+./deploy/release.sh ghcr.io/pump30/dpoker@sha256:<new-digest>
+```
+
+Cloudflare Tunnel 应使用独立 Compose 项目持续运行，应用切换时不重启 Tunnel。至少保留
+当前及前两个已验证镜像；不要在回滚窗口内执行 `docker image prune -a`。
+
+## 6. 旧版源码构建升级
 
 升级前先备份，然后：
 
@@ -112,7 +137,7 @@ docker compose logs --tail=200 dpoker cloudflared
 docker inspect --format '{{json .State.Health}}' dpoker
 ```
 
-## 6. 安全检查清单
+## 7. 安全检查清单
 
 - `.env`、`config.yml`、`credentials.json` 权限为 `600` 且未被 Git 跟踪。
 - `JWT_SECRET` 至少 32 字符且不是示例占位符。

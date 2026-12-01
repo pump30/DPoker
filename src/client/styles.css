@@ -6,3 +6,58 @@
 .modal-backdrop{position:fixed;inset:0;background:#050605d9;z-index:50;display:grid;place-items:center;padding:20px}.modal{width:min(460px,100%);background:#191c18;border:1px solid #3e423b;padding:30px;position:relative;box-shadow:0 25px 80px #000}.modal-close{position:absolute;right:16px;top:14px;background:none;border:0;color:#aaa;font-size:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .table-screen{height:100vh;display:grid;grid-template-rows:62px 1fr 126px;overflow:hidden;background:#0b100d}.table-topbar{height:62px;padding:0 24px}.table-meta{display:flex;align-items:center;gap:18px}.table-meta span{font-size:12px;color:#898d86;border-left:1px solid #3a3d38;padding-left:18px}.poker-room{display:grid;place-items:center;min-height:0;padding:55px 9vw 45px}.felt{position:relative;width:min(950px,82vw);height:min(510px,57vh);border-radius:48%;background:radial-gradient(ellipse at center,#215f45,#103b2a 70%);border:14px solid #2e2922;box-shadow:inset 0 0 0 3px #b58b4244,inset 0 0 70px #0007,0 25px 70px #0009}.felt:after{content:'';position:absolute;inset:20px;border:1px solid #d7a94b40;border-radius:48%}.felt-line{position:absolute;inset:0;border-radius:48%;opacity:.1;background-image:repeating-linear-gradient(45deg,transparent 0 3px,#fff 4px,transparent 5px 9px)}.pot-display{position:absolute;z-index:2;left:50%;top:25%;transform:translate(-50%,-50%);text-align:center}.pot-display span{display:block;font-size:9px;letter-spacing:.15em;color:#9bb0a5}.pot-display strong{font-size:15px;color:#f0c86f}.board{position:absolute;z-index:2;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;gap:7px}.board p{width:300px;text-align:center;color:#9fb0a7;font-size:13px}.card{width:54px;height:76px;border-radius:5px;background:#eee9df;color:#111;display:grid;grid-template-rows:1fr 1fr;padding:7px;box-shadow:0 5px 12px #0007;font-family:'Playfair Display';font-style:normal}.card b{font-size:20px}.card i{text-align:right;font-size:20px;font-style:normal}.card.red{color:#bb342f}.card.back{display:grid;place-items:center;color:#d1a54c;font-size:25px;background:repeating-linear-gradient(45deg,#262f29 0 4px,#1d241f 5px 9px);border:2px solid #d9d2c5}.player-seat{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;min-width:110px}.avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#292d28;border:2px solid #565b53;color:#c4c5bf;font-size:11px;font-weight:700}.player-seat.active .avatar{border-color:var(--gold);box-shadow:0 0 0 4px #d7a94b33}.player-seat.mine .avatar{background:var(--gold);color:#18130a}.player-info{background:#131713;border:1px solid #363a34;border-radius:4px;padding:6px 9px;min-width:74px}.player-info strong,.player-info span{display:block}.player-info strong{font-size:11px}.player-info span{font-size:10px;color:#a6aa9f;margin-top:2px}.bet-chip{position:absolute;top:48px;left:50%;background:#d7a94b;color:#201a0e;border-radius:12px;padding:3px 7px;font-size:9px;font-style:normal}.empty-seat{display:grid;place-items:center;background:#153d2e;border:1px dashed #92a99b;border-radius:50%;width:57px;height:57px;color:#b6c5bc}.empty-seat b{font-size:19px;line-height:14px}.empty-seat span{font-size:8px}.hand-dock{position:relative;border-top:1px solid #292d28;background:#121512;display:grid;grid-template-columns:210px 1fr 120px;align-items:center;padding:12px max(20px,5vw);gap:30px}.my-hand{display:grid;grid-template-columns:62px auto;align-items:center}.my-hand>span,.my-hand>small{grid-column:1}.my-hand>div{grid-row:1/3;grid-column:2;display:flex;gap:5px}.my-hand .card{width:42px;height:58px;padding:5px}.my-hand .card b,.my-hand .card i{font-size:15px}.my-hand small{font-size:10px;color:#8a8e86}.action-zone{display:grid;place-items:center}.turn-message{color:#92968e;display:flex;gap:10px}.turn-heading{display:flex;justify-content:center;gap:15px;margin-bottom:7px}.turn-heading span{color:var(--gold)}.action-buttons{display:flex;gap:8px}.raise-control{display:flex}.raise-control input{width:88px;border-radius:4px 0 0 4px}.raise-control button{border-radius:0 4px 4px 0}.leave{font-size:11px}.buyin{text-align:center}.buyin p{color:#8f938b}.buyin input[type=range]{padding:0;width:100%;accent-color:var(--gold)}.buyin-value{font:700 42px 'Playfair Display';margin:8px 0 20px;color:var(--gold)}.floating-notice{position:fixed;z-index:20;top:75px;left:50%;transform:translateX(-50%);background:#4b2421;color:#ffc0b9;border:1px solid #7c3c37;padding:10px 14px;border-radius:4px}.floating-notice button{background:none;border:0;color:inherit;margin-left:16px}.full-loader{height:100vh;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center}.full-loader a{color:var(--gold)}
 @media(max-width:760px){.login-screen{grid-template-columns:1fr}.login-art{min-height:260px;padding:28px}.login-art>div:nth-child(2){margin-top:45px}.login-art h1{font-size:44px}.card-fan{display:none}.login-panel{padding:34px 24px}.topbar{padding:0 18px}.lobby-hero{min-height:290px;padding:40px 24px}.hero-mark{display:none}.lobby-panel{padding:32px 18px}.section-heading{align-items:flex-start;gap:18px}.heading-actions{flex-direction:column}.table-row{grid-template-columns:70px 1fr 55px}.seat-pips{display:none}.table-topbar{padding:0 12px}.table-meta span{display:none}.poker-room{padding:70px 5px}.felt{width:88vw;height:48vh;border-width:9px}.player-seat{min-width:auto}.player-info{display:none}.avatar{width:34px;height:34px}.empty-seat{width:43px;height:43px}.board{gap:3px}.card{width:38px;height:55px;padding:4px}.card b,.card i{font-size:15px}.hand-dock{grid-template-columns:105px 1fr;padding:8px 10px;gap:8px}.my-hand{grid-template-columns:1fr}.my-hand>span,.my-hand>small{display:none}.my-hand>div{grid-column:1}.action-buttons{flex-wrap:wrap;justify-content:center}.action-buttons button{padding:8px 10px}.leave{display:none}.table-screen{grid-template-rows:58px 1fr 120px}.form-grid{grid-template-columns:1fr}.modal{max-height:90vh;overflow:auto}}
+
+/* Mobile browsers resize their visible viewport as the address bar moves. */
+html,body,#root{width:100%;min-height:100%;overflow-x:hidden}
+@supports(height:100dvh){.table-screen{height:100dvh}.full-loader{height:100dvh}}
+
+@media(max-width:760px){
+  button,.tabs button,.modal-close{min-height:44px}
+  input,select{font-size:16px}
+  .topbar{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .account{gap:8px;min-width:0}.account>span:not(.online-dot){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lobby-hero{min-height:240px;padding:34px 20px}.lobby-hero h1{font-size:clamp(38px,12vw,52px)}
+  .lobby-panel{padding:28px 16px}.section-heading{align-items:stretch;flex-direction:column}.heading-actions{width:100%;flex-direction:row}.heading-actions button{flex:1;padding-inline:10px}
+  .table-row{grid-template-columns:58px minmax(0,1fr) auto;gap:8px;padding:16px 4px}.table-row strong,.table-row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.join-arrow{white-space:nowrap}
+  .table-screen{grid-template-rows:58px minmax(0,1fr) minmax(116px,auto)}
+  .table-topbar{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));gap:8px}
+  .table-meta{min-width:0;justify-content:center}.table-meta strong{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.table-topbar .compact{padding:8px 10px;white-space:nowrap}
+  .poker-room{padding:48px 24px 38px}
+  .felt{width:calc(100vw - 56px);height:min(42dvh,calc((100vw - 56px)*.72));min-height:210px;border-width:8px}
+  .felt:after{inset:12px}.board p{width:min(62vw,230px);margin:0}.pot-display{width:70%}
+  .hand-dock{grid-template-columns:88px minmax(0,1fr);min-width:0;padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:6px}
+  .my-hand>div{justify-content:center}.turn-message{text-align:center;justify-content:center;font-size:12px}.action-zone{min-width:0}.action-buttons{gap:6px}.action-buttons button{min-height:40px;padding:8px 9px}.raise-control{min-width:0}.raise-control input{width:70px;padding:8px}
+  .modal-backdrop{padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.modal{padding:24px 20px;max-height:calc(100dvh - 24px)}
+}
+
+@media(max-width:370px){.brand{font-size:17px}.table-meta strong{max-width:23vw}.lobby-hero{min-height:220px}.lobby-hero h1{font-size:36px}.section-heading h2{font-size:28px}.status-badge{font-size:9px}.join-arrow{font-size:13px}.poker-room{padding-inline:22px}.felt{width:calc(100vw - 52px);height:calc((100vw - 52px)*.72)}}
+
+@media(max-width:760px){
+  .action-buttons button,.raise-control input,.empty-seat,.leave{min-width:44px;min-height:44px}
+  .player-info{display:block;min-width:42px;padding:3px 5px;text-align:center}
+  .player-info strong{display:none}
+  .player-info span{margin:0;font-size:10px}
+  .my-hand{grid-template-columns:auto;gap:2px}
+  .my-hand>small{display:block;grid-column:1;font-size:9px;text-align:center}
+  .leave{display:block;position:absolute;right:max(8px,env(safe-area-inset-right));top:4px}
+  .floating-notice,.hand-result{width:min(calc(100vw - 24px),420px);min-width:0;overflow-wrap:anywhere}
+  .table-topbar{height:auto;padding-top:env(safe-area-inset-top)}
+}
+
+@media(max-width:370px){
+  .table-row{grid-template-columns:minmax(0,1fr) auto}
+  .table-row .status-badge{grid-column:1;grid-row:1;margin-bottom:3px}
+  .table-row>div:nth-child(2){grid-column:1;grid-row:2}
+  .table-row .join-arrow{grid-column:2;grid-row:1/3}
+}
+
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .table-screen{grid-template-rows:calc(48px + env(safe-area-inset-top)) minmax(0,1fr) minmax(96px,auto)}
+  .table-topbar{height:auto;padding-top:env(safe-area-inset-top)}
+  .poker-room{padding:12px max(64px,env(safe-area-inset-left)) 10px max(64px,env(safe-area-inset-right))}
+  .felt{width:min(68vw,560px);height:min(calc(100dvh - 164px),44vw);min-height:150px}
+  .avatar{width:30px;height:30px}
+  .action-buttons button,.empty-seat{min-width:44px;min-height:44px}
+  .hand-dock{max-height:128px;overflow-y:auto;padding-block:5px max(5px,env(safe-area-inset-bottom))}
+  .my-hand .card{height:52px}
+}

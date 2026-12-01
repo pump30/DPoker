@@ -41,7 +41,7 @@ export class TableRegistry {
     );
   }
 
-  create(config: Partial<TableConfig>, hostId: string): TableState {
+  create(config: Partial<TableConfig>, hostId: string, accessCodeHash?: string): TableState {
     const tableId = crypto.randomUUID();
     const shortCode = crypto.randomBytes(3).toString('hex').toUpperCase();
     const fullConfig: TableConfig = { ...DEFAULT_CONFIG, ...config };
@@ -54,6 +54,7 @@ export class TableRegistry {
       nowMs: Date.now(),
     };
     const state = reduce(null, event);
+    state.accessCodeHash = accessCodeHash;
     this.tables.set(tableId, state);
     this.deps.snapshotRepo.upsert(tableId, state);
     this.buyInTracker.set(tableId, new Map());

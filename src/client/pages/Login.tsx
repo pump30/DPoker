@@ -9,7 +9,6 @@ export function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
-  const [inviteCode, setInviteCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -21,7 +20,7 @@ export function Login() {
       const result =
         tab === 'login'
           ? await api.login({ username, password })
-          : await api.register({ username, password, displayName, inviteCode });
+          : await api.register({ username, password, displayName });
       useAuth.getState().setSession(result.token, result.user);
     } catch (err) {
       if (err instanceof ApiError) {
@@ -61,12 +60,6 @@ export function Login() {
               onChange={(e) => setDisplayName(e.target.value)}
               required
             /></label>
-            <label>Invite code<input
-              placeholder="Invite code"
-              value={inviteCode}
-              onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
-              required
-            /></label>
           </>
         )}
         {error && <div className="notice error" role="alert">{error}</div>}
@@ -84,8 +77,6 @@ function translate(code: string): string {
       return 'Wrong username or password';
     case 'username_taken':
       return 'Username already taken';
-    case 'invalid_invite':
-      return 'Invalid or used invite code';
     case 'invalid_request':
       return 'Please fill all fields correctly';
     default:

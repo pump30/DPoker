@@ -51,9 +51,9 @@ export const api = {
     request<TableListItem[]>('/api/tables', { token }),
   getTable: (token: string, tableId: string, signal?: AbortSignal) =>
     request<TableResponse>(`/api/tables/${tableId}`, { token, signal }),
-  createTable: (token: string, body: { name: string; smallBlind: number; bigBlind: number; minBuyIn: number; maxBuyIn: number; maxSeats: number; actionTimeoutSec?: number }) =>
+  createTable: (token: string, body: { name: string; smallBlind: number; bigBlind: number; minBuyIn: number; maxBuyIn: number; maxSeats: number; actionTimeoutSec?: number; password?: string }) =>
     request<TableResponse>('/api/tables', { method: 'POST', token, body }),
-  sit: (token: string, tableId: string, body: { seat: number; buyIn: number }) =>
+  sit: (token: string, tableId: string, body: { seat: number; buyIn: number; password?: string }) =>
     request<TableResponse>(`/api/tables/${tableId}/sit`, { method: 'POST', token, body }),
   leave: (token: string, tableId: string) =>
     request<TableResponse>(`/api/tables/${tableId}/leave`, { method: 'POST', token }),

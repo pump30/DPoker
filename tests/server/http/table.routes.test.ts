@@ -74,6 +74,23 @@ describe('GET /api/tables', () => {
 });
 
 describe('POST /api/tables/:id/sit', () => {
+  it('requires the correct password for a protected table', async () => {
+    const { app } = makeApp();
+    const create = await request(app).post('/api/tables').set(auth('alice'))
+      .send({ name: 'Private', password: 'clubs7', smallBlind: 5, bigBlind: 10, minBuyIn: 100, maxBuyIn: 1000, maxSeats: 6 });
+    expect(create.body.passwordProtected).toBe(true);
+    expect(create.body.accessCodeHash).toBeUndefined();
+    const tableId = create.body.tableId;
+    const denied = await request(app).post(`/api/tables/${tableId}/sit`).set(auth('bob'))
+      .send({ buyIn: 500, password: 'wrong' });
+    expect(denied.status).toBe(403);
+    expect(denied.body.error).toBe('incorrect_table_password');
+    const accepted = await request(app).post(`/api/tables/${tableId}/sit`).set(auth('bob'))
+      .send({ buyIn: 500, password: 'clubs7' });
+    expect(accepted.status).toBe(200);
+    expect(accepted.body.seats[0].playerId).toBe('bob');
+  });
+
   it('sits player at table', async () => {
     const { app } = makeApp();
     const create = await request(app).post('/api/tables').set(auth('alice'))

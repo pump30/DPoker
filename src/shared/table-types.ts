@@ -66,6 +66,7 @@ export type TableState = {
   id: string;
   shortCode: string;
   hostId: string;
+  accessCodeHash?: string;
   config: TableConfig;
   status: TableStatus;
 
