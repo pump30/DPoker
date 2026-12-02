@@ -282,7 +282,7 @@ function formatActResponse(state: TableState, playerId: string, registry: TableR
   return formatTableResponse(state, playerId, registry);
 }
 
-function validActionsFor(state: TableState, playerId: string): string[] {
+export function validActionsFor(state: TableState, playerId: string): string[] {
   const validActions: string[] = [];
   if (state.hand && state.hand.actorSeat !== null) {
     const actor = state.seats[state.hand.actorSeat];
