@@ -1,10 +1,14 @@
 import { useState, type FormEvent } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../api/client.js';
 import { useAuth } from '../store/auth.js';
 
 type Tab = 'login' | 'register';
 
 export function Login() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const returnTo = safeReturnTo((location.state as { returnTo?: unknown } | null)?.returnTo);
   const [tab, setTab] = useState<Tab>('login');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -22,6 +26,7 @@ export function Login() {
           ? await api.login({ username, password })
           : await api.register({ username, password, displayName });
       useAuth.getState().setSession(result.token, result.user);
+      navigate(returnTo, { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {
         setError(translate(err.code));
@@ -69,6 +74,10 @@ export function Login() {
       </form>
       </div></section></main>
   );
+}
+
+function safeReturnTo(value: unknown): string {
+  return typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') ? value : '/';
 }
 
 function translate(code: string): string {
