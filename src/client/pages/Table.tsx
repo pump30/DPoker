@@ -22,6 +22,7 @@ export function TablePage() {
   const [buyIn, setBuyIn] = useState(0);
   const [tablePassword, setTablePassword] = useState('');
   const [busy, setBusy] = useState(false);
+  const [inviteCopyState, setInviteCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [raiseTo, setRaiseTo] = useState(0);
   const [, tick] = useState(0);
   const mySeat = table?.seats.find(s => s?.playerId === user?.id) ?? null;
@@ -45,6 +46,15 @@ export function TablePage() {
   async function sit() { if (!token || selectedSeat === null) return; setBusy(true); try { const next = await api.sit(token, tableId, { seat: selectedSeat, buyIn, ...(tablePassword ? { password: tablePassword } : {}) }); setTable(next); setSelectedSeat(null); setTablePassword(''); } catch (e) { setError(e instanceof ApiError ? friendly(e.code) : 'Could not take that seat.'); } finally { setBusy(false); } }
   async function act(type: 'fold'|'check'|'call'|'raise'|'all-in') { if (!token) return; setBusy(true); setError(''); try { setTable(await api.act(token, tableId, type === 'raise' ? { type, amount: raiseTo } : { type })); } catch (e) { setError(e instanceof ApiError ? e.reason ?? friendly(e.code) : 'Action failed.'); await refresh(); } finally { setBusy(false); } }
   async function leave() { if (!token) return; setBusy(true); try { setTable(await api.leave(token, tableId)); } catch (e) { setError(e instanceof ApiError ? friendly(e.code) : 'Could not leave the table.'); } finally { setBusy(false); } }
+  async function copyInviteLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setInviteCopyState('copied');
+    } catch {
+      setInviteCopyState('failed');
+    }
+    window.setTimeout(() => setInviteCopyState('idle'), 2500);
+  }
 
   const pot = useMemo(() => table?.hand?.pots.reduce((sum, p) => sum + p.amount, 0) ?? table?.seats.reduce((sum, s) => sum + (s?.bet ?? 0), 0) ?? 0, [table]);
   const recentResult = table?.lastHandResult && Date.now() - table.lastHandResult.completedAtMs < 8000
@@ -54,7 +64,7 @@ export function TablePage() {
   if (!table) return <div className="full-loader"><strong>Table unavailable</strong><Link to="/">Return to lobby</Link></div>;
   const seconds = table.hand?.actionDeadlineMs ? Math.max(0, Math.ceil((table.hand.actionDeadlineMs - Date.now()) / 1000)) : null;
   return <main className="table-screen">
-    <header className="table-topbar"><Link className="brand" to="/"><span>♦</span> DPoker</Link><div className="table-meta"><strong>{table.name}</strong><span>Blinds {table.config.smallBlind}/{table.config.bigBlind}</span><span>#{table.shortCode}</span></div><Link className="secondary compact" to="/">← Lobby</Link></header>
+    <header className="table-topbar"><Link className="brand" to="/"><span>♦</span> DPoker</Link><div className="table-meta"><strong>{table.name}</strong><span>Blinds {table.config.smallBlind}/{table.config.bigBlind}</span><span>#{table.shortCode}</span></div><div className="table-topbar-actions"><button className="secondary compact invite-copy" type="button" onClick={() => void copyInviteLink()} aria-live="polite">{inviteCopyState === 'copied' ? '✓ Copied' : inviteCopyState === 'failed' ? 'Copy failed' : '⧉ Invite'}</button><Link className="secondary compact lobby-link" to="/">← Lobby</Link></div></header>
     {error && <div className="floating-notice" role="alert">{error}<button onClick={() => setError('')}>×</button></div>}
     {recentResult && <div className="hand-result" role="status"><strong>{recentResult.winners.map(w => w.playerId === user?.id ? 'You' : w.playerId.slice(0, 10)).join(' & ')} won POT {recentResult.potTotal}</strong><span>{recentResult.winners.map(w => w.handName).join(' · ')}</span></div>}
     <section className="poker-room"><div className="felt"><div className="felt-line" />

@@ -32,6 +32,9 @@ html,body,#root{width:100%;min-height:100%;overflow-x:hidden}
 
 @media(max-width:370px){.brand{font-size:17px}.table-meta strong{max-width:23vw}.lobby-hero{min-height:220px}.lobby-hero h1{font-size:36px}.section-heading h2{font-size:28px}.status-badge{font-size:9px}.join-arrow{font-size:13px}.poker-room{padding-inline:22px}.felt{width:calc(100vw - 52px);height:calc((100vw - 52px)*.72)}}
 
+.table-topbar-actions{display:flex;align-items:center;gap:8px}.invite-copy{min-width:86px}
+@media(max-width:520px){.table-topbar-actions{gap:5px}.invite-copy{min-width:0;padding-inline:9px}.lobby-link{display:none}}
+
 @media(max-width:760px){
   .action-buttons button,.raise-control input,.empty-seat,.leave{min-width:44px;min-height:44px}
   .player-info{display:block;min-width:42px;padding:3px 5px;text-align:center}
